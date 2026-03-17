@@ -9,8 +9,8 @@ import '../model/ride_pref/ride_pref.dart';
 class RidesService {
   static List<Ride> allRides = fakeRides;
 
- 
-  ///
+
+  /// 
   ///  Return the relevant rides, given the passenger preferences
   ///
   static List<Ride> getRidesFor(RidePreference preferences) {
