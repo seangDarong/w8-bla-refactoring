@@ -2,7 +2,7 @@ import 'package:blabla/model/ride_pref/ride_pref.dart';
 import 'package:blabla/ui/screens/home/view_model/home_view_model.dart';
 import 'package:blabla/ui/screens/home/widgets/home_history_tile.dart';
 import 'package:blabla/ui/theme/theme.dart';
-import 'package:blabla/ui/widgets/pickers/bla_ride_preference_picker.dart';
+import 'package:blabla/ui/widgets/pickers/ride_prefernce/bla_ride_preference_picker.dart';
 import 'package:flutter/material.dart';
 
 

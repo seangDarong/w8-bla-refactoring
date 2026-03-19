@@ -1,16 +1,15 @@
 import 'package:blabla/ui/widgets/buttons/bla_button.dart';
 import 'package:blabla/ui/widgets/display/bla_divider.dart';
+import 'package:blabla/ui/widgets/pickers/location/bla_ride_preference_modal.dart';
 import 'package:flutter/material.dart';
-
-import '../../../model/ride/locations.dart';
-import '../../../model/ride_pref/ride_pref.dart';
-import '../../../services/ride_prefs_service.dart';
-import '../../../utils/animations_util.dart';
-import '../../../utils/date_time_utils.dart';
-import '../../theme/theme.dart';
-import '../buttons/bla_icon_button.dart';
-import 'bla_location_picker.dart';
-import 'bla_seat_picker.dart';
+import '../../../../model/ride/locations.dart';
+import '../../../../model/ride_pref/ride_pref.dart';
+import '../../../../services/ride_prefs_service.dart';
+import '../../../../utils/animations_util.dart';
+import '../../../../utils/date_time_utils.dart';
+import '../../../theme/theme.dart';
+import '../../buttons/bla_icon_button.dart';
+import '../seat/bla_seat_picker.dart';
 
 ///
 /// A  RidePreference Picker is a view to pick a RidePreference:
@@ -78,11 +77,11 @@ class _BlaRidePreferencePickerState extends State<BlaRidePreferencePicker> {
 
   void onDeparturePressed() async {
     // 1- Select a location
-    Location? selectedLocation = await Navigator.of(context).push<Location>(
-      AnimationUtils.createBottomToTopRoute(
-        BlaLocationPicker(initLocation: departure),
-      ),
+    Location? selectedLocation = await showBlaLocationPicker(
+      context,
+      initLocation: departure
     );
+    
 
     // 2- Update the from if needed
     if (selectedLocation != null) {
@@ -94,11 +93,10 @@ class _BlaRidePreferencePickerState extends State<BlaRidePreferencePicker> {
 
   void onArrivalPressed() async {
     // 1- Select a arrival
-    Location? selectedLocation = await Navigator.of(context).push<Location>(
-      AnimationUtils.createBottomToTopRoute(
-        BlaLocationPicker(initLocation: arrival),
-      ),
-    );
+    Location? selectedLocation = await showBlaLocationPicker(
+      context,
+      initLocation: arrival
+      );
 
     // 2- Update the from if needed
     if (selectedLocation != null) {
